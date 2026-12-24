@@ -37,7 +37,8 @@ portfolio is a separate site, so don't rebuild it here.
 - An explicit request from me beats both.
 
 ## Git
-- Never run git or GitHub commands (commit, push, branch, PR, etc.). The owner
+- Read-only git (status, diff, log) is fine. Never run git or GitHub commands
+  that change anything (add, commit, push, branch, PR, etc.). The owner
   does all of them.
 
 <!-- Everything below is written and maintained by `next dev`; don't edit between the markers. -->

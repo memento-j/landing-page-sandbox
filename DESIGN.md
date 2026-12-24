@@ -97,15 +97,19 @@ Do:
 
 ## Images and video (Higgsfield)
 Avoid:
-- Perfectly centered products, flawless surfaces, glossy skin
+- Perfectly centered products, plastic CGI-render surfaces, glossy skin
 - Orange-and-teal grading, golden haze, heavy background blur everywhere
 - Floating beans, dramatic splashes, swirling steam
 - Smiling at the camera; latte art in every shot
+- Mess and wear that make a business look neglected: crumbs, stains,
+  cup rings, chipped or scuffed surfaces, clutter, dated fittings
 - Warped hands, cups or furniture, or garbled text. Reject these.
 Do:
 - Put camera details in prompts: lens, angle, light source, time of day
-- Ask for ordinary imperfection: crumbs, a used cloth, scuffed wood,
-  uneven light, off-center framing
+- Show places as current, well kept and clean, the way the owner would
+  want customers to see them on a good day
+- Keep it real rather than staged: natural light, real materials,
+  off-center framing, objects placed the way people actually leave them
 - Mix wide, medium and close shots, all in the same light and color
 - Vary crops and aspect ratios on the page
 

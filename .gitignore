@@ -20,6 +20,9 @@
 # production
 /build
 
+#impeccable
+.impeccable
+
 # misc
 .DS_Store
 *.pem

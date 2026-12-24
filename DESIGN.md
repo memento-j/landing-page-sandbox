@@ -73,14 +73,34 @@ Do:
 - Use icons only when they help someone do something (map, phone)
 
 ## Motion
-Avoid:
-- Every section fading up on scroll
-- Cards that lift or scale on hover; parallax; animated counters
-- Custom cursors, typewriter text, endless marquees
+Be bold by default. Motion can carry the personality of a demo, and it's
+easier to pull back than to add more later. Several animated moments per
+page are fine, including load sequences, scroll-linked effects and
+character-level text animation, as long as each one comes from the
+business itself (its place, objects, history or rhythm), not a stock effect.
 Do:
-- At most one considered animated moment besides the hero video
-- Keep interface transitions at 150-250ms
-- Respect prefers-reduced-motion
+- Give each demo a motion idea of its own (e.g. a café in an old tram
+  office: ticket-punch dots, blinds going up, a day that runs as you scroll)
+- Tie scroll-linked motion to meaning (e.g. a timeline that runs as you
+  scroll), and let it reverse when the visitor scrolls back
+- Use more than transform and opacity when it helps: clip-path, masks,
+  blur, filters
+- Offer variations to choose from when trying a new motion idea
+- Keep content visible if JavaScript fails; never hide the page behind an
+  animation that might not run
+- Keep feedback on controls quick (150-250ms); authored moments can run
+  longer (up to ~1.5s)
+- Respect prefers-reduced-motion: skip straight to the finished state
+Still avoid:
+- Parallax (the owner decided against it)
+- The same generic fade-up repeated on every section
+- Anything that blocks or delays reading or tapping (no forced intros,
+  no scroll-jacking that fights the wheel or touch)
+- Custom cursors, endless marquees, animated stat counters
+- Text that scrambles, shuffles or "decodes" through random letters or
+  numbers before settling (split-flap, glitch or hacker-text effects). It
+  reads as a generic AI-made effect, even when the business has a story
+  for it
 
 ## Copy
 Avoid:

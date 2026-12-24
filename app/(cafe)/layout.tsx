@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { body } from "./_lib/fonts";
+import { SmoothScroll } from "./_lib/SmoothScroll";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -23,10 +24,11 @@ export default function CafeLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html suppressHydrationWarning lang="en">
       <body
         className={`${body.className} bg-[#D8D5CE] text-[17px] leading-[1.65] text-[#22211F]`}
       >
+        <SmoothScroll />
         {children}
       </body>
     </html>

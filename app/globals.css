@@ -16,6 +16,35 @@ body {
   outline-offset: 3px;
 }
 
+/* Sections that receive focus after an in-page jump (tabindex="-1") are
+   focus targets only, not controls: no outline box around a whole section. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* In-page jumps ease even before (or without) JavaScript. Lenis takes over
+   when it loads, and needs native smooth scrolling off while it runs. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Lenis base rules (from lenis/dist/lenis.css, the parts this site uses). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

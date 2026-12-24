@@ -11,7 +11,7 @@ export function PunchMark({ className = "" }: { className?: string }) {
       <g fill="#D8D5CE">
         {K.flatMap((row, r) =>
           [...row].map((ch, c) =>
-            ch === "X" ? <circle key={`${r}-${c}`} cx={20 + c * 13.5} cy={12 + r * 13.5} r="5.2" /> : null,
+            ch === "X" ? <circle key={`${r}-${c}`} data-m="dot" style={{ "--i": r * 5 + c } as React.CSSProperties} cx={20 + c * 13.5} cy={12 + r * 13.5} r="5.2" /> : null,
           ),
         )}
       </g>

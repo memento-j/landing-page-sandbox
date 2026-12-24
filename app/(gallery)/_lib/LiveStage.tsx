@@ -17,7 +17,14 @@ const TICKS = [390, 768, 1024, 1440];
 const expoOut = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export function LiveStage({ item, srcSet, src }: { item: Item; srcSet: string; src: string }) {
+type Layout = {
+  /** Height of the stage; the frame works at any height. */
+  stageClassName?: string;
+  /** Outer spacing of the whole block. */
+  className?: string;
+};
+
+export function LiveStage({ item, srcSet, src, stageClassName = "h-[560px] md:h-[600px]", className = "pb-24 md:pb-32" }: { item: Item; srcSet: string; src: string } & Layout) {
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -145,7 +152,7 @@ export function LiveStage({ item, srcSet, src }: { item: Item; srcSet: string; s
   };
 
   return (
-    <section aria-labelledby={`${item.slug}-a`} className="pb-24 md:pb-32">
+    <section aria-labelledby={`${item.slug}-a`} className={className}>
       {/* Bar: name, presets, open */}
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pb-5">
         <div>
@@ -171,7 +178,7 @@ export function LiveStage({ item, srcSet, src }: { item: Item; srcSet: string; s
       </div>
 
       {/* Stage */}
-      <div ref={stageRef} className="relative h-[560px] md:mt-7 md:h-[600px]">
+      <div ref={stageRef} className={`relative md:mt-7 ${stageClassName}`}>
         {!compact && (
           // Ruler: common breakpoints, at the frame's scale
           <div aria-hidden="true" className={`pointer-events-none absolute -top-7 left-0 h-7 w-full border-t border-[var(--line)] transition-opacity duration-500 ${live ? "opacity-100" : "opacity-0"}`}>

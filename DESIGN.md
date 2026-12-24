@@ -146,6 +146,11 @@ show the demos working.
   or orange buttons here.
 - Type: Archivo with its width axis. Headings wide (125%) and extra bold,
   body at normal width, 17-19px.
+- Layout: from 1280px a fixed left rail (about a quarter of the width)
+  holds the heading, intro, the list of demos and, at its foot, "Thanks
+  for looking." with the links, so the pitch and a live demo fit on one
+  screen. Below 1280px it stacks; the demo list
+  shows at the top as ruled rows only once there are two or more demos.
 - Square corners, thin dark rules, a dashed outline showing the frame's full
   width, and a ruler marking 390 / 768 / 1024 / 1440.
 - On phones the frame shows the demo's phone layout and tapping it opens
@@ -153,7 +158,7 @@ show the demos working.
 - Before the live site loads (or without JS) the frame shows a screenshot
   of the demo's first screen.
 - Only real, working demos are listed. Add them in
-  `app/(gallery)/_lib/demos.tsx` with a hero screenshot.
+  `app/(gallery)/_lib/demos.ts` with a hero screenshot.
 
 ## Review before showing me
 1. Screenshot at 390px, 768px and 1440px and look at each one

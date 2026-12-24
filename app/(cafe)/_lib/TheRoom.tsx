@@ -54,7 +54,7 @@ export function TheRoom() {
               </div>
               <figure className="mt-4 md:col-span-3 md:mt-0">
                 <blockquote>&ldquo;{r.quote}&rdquo;</blockquote>
-                <figcaption className="mt-2 text-[15px] text-[#5A5751]">{r.who} (placeholder review)</figcaption>
+                <figcaption className="mt-2 text-[15px] text-[#4A4843]">{r.who} (placeholder review)</figcaption>
               </figure>
             </div>
           </section>

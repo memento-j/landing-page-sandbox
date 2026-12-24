@@ -20,7 +20,7 @@ export function CafeMap({ className = "" }: { className?: string }) {
     >
       <title id="map-title">{`Map of ${cafe.street}`}</title>
       <desc id="map-desc">
-        {`Kestle is on the corner of ${cafe.street} and ${cafe.crossStreet}, next to the clinic. The ${cafe.street} bus stop for routes 14 and 22 is right across the road, by the zebra crossing.`}
+        {`Kestle is on the corner of ${cafe.street} and ${cafe.crossStreet}, next to the clinic. The ${cafe.street} bus stop for routes 14 and 22 is right across the road, by the crosswalk.`}
       </desc>
 
       {/* Streets are the paper showing through. */}
@@ -41,35 +41,35 @@ export function CafeMap({ className = "" }: { className?: string }) {
 
       {/* The café, on the corner */}
       <rect x="180" y="92" width="60" height="48" fill={cardamom} />
-      <text x="210" y="121" textAnchor="middle" fill={paper} fontSize="16" fontWeight="700" className={display.className}>
+      <text x="210" y="121" textAnchor="middle" fill={paper} fontSize="17" fontWeight="700" className={display.className}>
         Kestle
       </text>
-      <text x="145" y="121" textAnchor="middle" fill={ink} fontSize="14">
+      <text x="145" y="122" textAnchor="middle" fill={ink} fontSize="17">
         Clinic
       </text>
 
-      {/* Zebra crossing over Fennick Row, from the café door to the stop */}
+      {/* Crosswalk over Fennick Row, from the café door to the stop */}
       <g fill={block}>
         {[154, 162, 170, 178, 186].map((y) => (
           <rect key={y} x="194" y={y} width="40" height="5" />
         ))}
       </g>
 
-      {/* Bus stop: a flag pole and sign on the south pavement */}
+      {/* Bus stop: a flag pole and sign on the south sidewalk */}
       <rect x="227" y="214" width="2.5" height="30" fill={ink} />
       <rect x="220" y="210" width="16" height="11" fill={ink} />
-      <text x="212" y="234" textAnchor="end" fill={ink} fontSize="15" fontWeight="600">
+      <text x="212" y="234" textAnchor="end" fill={ink} fontSize="17" fontWeight="600">
         Bus stop
       </text>
-      <text x="212" y="253" textAnchor="end" fill={ink} fontSize="15">
+      <text x="212" y="255" textAnchor="end" fill={ink} fontSize="16">
         Routes 14 and 22
       </text>
 
       {/* Street names */}
-      <text x="20" y="178" fill={ink} fontSize="16" fontWeight="600" letterSpacing="0.02em">
+      <text x="20" y="179" fill={ink} fontSize="18" fontWeight="600" letterSpacing="0.02em">
         {cafe.street}
       </text>
-      <text x="0" y="0" transform="translate(272 70) rotate(-90)" textAnchor="middle" fill={ink} fontSize="14" fontWeight="600">
+      <text x="0" y="0" transform="translate(272 70) rotate(-90)" textAnchor="middle" fill={ink} fontSize="17" fontWeight="600">
         {cafe.crossStreet}
       </text>
     </svg>

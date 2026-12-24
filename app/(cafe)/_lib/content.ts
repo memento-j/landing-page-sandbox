@@ -17,6 +17,8 @@ export const cafe = {
   directionsHref: "",
   opens: "6:30",
   stop: "Fennick Row stop, routes 14 and 22, right across the road",
+  // One line of wayfinding, matching the drawn map.
+  directions: "From the Fennick Row stop (routes 14 and 22), cross at the crosswalk. We're on the corner of Tollgate Lane, next to the clinic.",
   crossStreet: "Tollgate Lane", // invented, like the rest
 };
 
@@ -102,8 +104,14 @@ export const beforeYouCome = [
   { label: "Booking", text: "No reservations. Fourteen stools and the bench, first come, first served." },
 ];
 
+// open/close are minutes after midnight, café time; weekdays use getDay()
+// numbering (0 = Sunday). The display strings stay as written.
 export const hours = [
-  { days: "Monday to Friday", time: "6:30 – 3:00" },
-  { days: "Saturday", time: "7:30 – 3:00" },
-  { days: "Sunday", time: "8:00 – 1:00" },
+  { days: "Monday to Friday", time: "6:30 – 3:00", on: [1, 2, 3, 4, 5], open: 6 * 60 + 30, close: 15 * 60 },
+  { days: "Saturday", time: "7:30 – 3:00", on: [6], open: 7 * 60 + 30, close: 15 * 60 },
+  { days: "Sunday", time: "8:00 – 1:00", on: [0], open: 8 * 60, close: 13 * 60 },
 ];
+
+// The café's own clock, so "Open now" is right wherever the visitor is.
+// (Invented town; any US Eastern-time city would do.)
+export const CAFE_TIME_ZONE = "America/New_York";

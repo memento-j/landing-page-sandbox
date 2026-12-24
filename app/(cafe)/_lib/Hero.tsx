@@ -7,6 +7,26 @@ import { Panes } from "./Panes";
 import { button } from "./ui";
 import { cafe, nav, OWNER_NAME, PORTFOLIO_URL } from "./content";
 
+/** Site header: logo and nav. Sits over the hero (absolute, top of page) but
+ *  comes before <main> in the DOM, so it is the first thing keyboard and
+ *  screen-reader users reach (before the hero's Pause video button). */
+export function SiteHeader() {
+  return (
+    <header data-m="site-header" className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-5 text-[#22211F] md:px-10">
+      <a href="#top" aria-label="Kestle, back to top" className="-my-1 inline-block py-1">
+        <Logo />
+      </a>
+      <nav aria-label="Main" className="flex gap-6 md:gap-8">
+        {nav.map((n, i) => (
+          <a key={n.href} href={n.href} className={`-my-2.5 py-2.5 underline-offset-4 hover:underline ${i < nav.length - 1 ? "hidden md:inline-block" : "inline-block"}`}>
+            {i === nav.length - 1 ? <><span className="md:hidden">Hours</span><span className="hidden md:inline">{n.label}</span></> : n.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
 // Shared hero for every layout. Full-bleed loop of pale, sunlit footage that
 // blends into the concrete page; dark type sits on the plain bottom-left.
 export function Hero() {
@@ -54,24 +74,13 @@ export function Hero() {
         />
         <Panes />
       </div>
-      <header className="relative flex items-center justify-between px-5 py-5 md:px-10">
-        <a href="#top" aria-label="Kestle, back to top">
-          <Logo />
-        </a>
-        <nav aria-label="Main" className="flex gap-6 md:gap-8">
-          {nav.map((n, i) => (
-            <a key={n.href} href={n.href} className={`underline-offset-4 hover:underline ${i < nav.length - 1 ? "hidden md:inline" : ""}`}>
-              {i === nav.length - 1 ? <><span className="md:hidden">Hours</span><span className="hidden md:inline">{n.label}</span></> : n.label}
-            </a>
-          ))}
-        </nav>
-      </header>
       {/* Wide screens: the plain wall on the left carries today's hours. */}
       <TodayLine data-m="hero-today" className="absolute left-10 top-[112px] hidden text-[16px] leading-[1.5] xl:block" />
       <div className="absolute inset-x-0 bottom-0 px-5 pb-10 md:px-10 md:pb-14">
         <h1 data-m="hero-title" className={`${display.className} text-[72px] font-bold leading-[0.88] tracking-[-0.035em] md:text-[128px]`}>Kestle</h1>
         <p data-m="hero-sub" className="mt-4 max-w-[30ch] text-[18px]">Coffee at the window bench from 6:30, in the old tram ticket office on {cafe.street}.</p>
-        <div data-m="hero-cta" className="mt-7"><a href="#visit" data-m-cta="" className={button}>See hours and map</a></div>
+        <TodayLine data-m="hero-today" className="mt-3 text-[16px] leading-[1.5] xl:hidden" />
+        <div data-m="hero-cta" className="mt-7"><a href="#visit" className={button}>See hours and map</a></div>
       </div>
     </section>
   );
@@ -84,7 +93,7 @@ export function Footer({ className = "" }: { className?: string }) {
         <Logo size="sm" />
         <span>{cafe.street}, {cafe.area}</span>
       </span>
-      <a href={PORTFOLIO_URL} className="underline underline-offset-4">Concept project by {OWNER_NAME}</a>
+      <a href={PORTFOLIO_URL} className="-my-3 inline-block py-3 underline underline-offset-4">Concept project by {OWNER_NAME}</a>
     </footer>
   );
 }

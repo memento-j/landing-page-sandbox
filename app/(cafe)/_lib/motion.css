@@ -3,11 +3,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* ---------- punch: logo dots punched in on load ---------- */
-  html[data-motion~="punch"] #top [data-m="dot"] {
+  html[data-motion~="punch"] [data-m="site-header"] [data-m="dot"] {
     transform-box: fill-box;
     transform-origin: center;
     animation: m-punch 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--i) * 26ms + 120ms);
+  }
+  /* the same mark, punched again as the sign-off comes into view */
+  html[data-motion~="punch"].m-live [data-m="signoff"]:not([data-in]) [data-m="dot"] {
+    opacity: 0;
+  }
+  html[data-motion~="punch"].m-live [data-m="signoff"][data-in] [data-m="dot"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: m-punch 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 26ms + 150ms);
   }
   @keyframes m-punch {
     from {
@@ -32,7 +42,7 @@
     transition: clip-path 1000ms cubic-bezier(0.7, 0, 0.2, 1);
     transition-delay: calc(var(--d) * 110ms + 80ms);
   }
-  html[data-motion~="panes"] [data-in] [data-m="panes"] > i {
+  html[data-motion~="panes"][data-hero-open] [data-m="panes"] > i {
     clip-path: inset(0 0 100% 0);
   }
   /* the film behind settles as the blinds lift */
@@ -40,7 +50,7 @@
     scale: 1.08;
     transition: scale 1800ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
   }
-  html[data-motion~="panes"] [data-in] [data-m="hero-media"] :is(img, video) {
+  html[data-motion~="panes"][data-hero-open] [data-m="hero-media"] :is(img, video) {
     scale: 1;
   }
 
@@ -55,8 +65,9 @@
   html[data-motion~="rise"] :is([data-m="hero-sub"], [data-m="hero-cta"], [data-m="hero-today"]) {
     animation: m-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+  /* the name comes straight away; the blinds lift behind it */
   html[data-motion~="rise"] [data-m="hero-title"] {
-    animation-delay: calc(var(--hero-at) + 100ms);
+    animation-delay: 60ms;
   }
   html[data-motion~="rise"] [data-m="hero-sub"] {
     animation-delay: calc(var(--hero-at) + 380ms);
@@ -76,10 +87,10 @@
   }
 
   /* ---------- day: the line crosses the day with your scroll ---------- */
-  html[data-motion~="day"] [data-m="day-line"] {
+  html[data-motion~="day"].m-live [data-m="day-line"] {
     opacity: 0.3;
   }
-  html[data-motion~="day"] [data-m="day-progress"] {
+  html[data-motion~="day"].m-live [data-m="day-progress"] {
     position: absolute;
     left: 0;
     right: 0;
@@ -91,24 +102,29 @@
     transform-origin: left center;
     transform: scaleX(var(--p, 0));
   }
-  html[data-motion~="day"] [data-m="day-sun"] {
+  html[data-motion~="day"].m-live [data-m="day-sun"] {
     position: absolute;
     top: 50%;
-    left: calc(var(--p, 0) * 100%);
+    left: 0;
     display: block;
+    transform: translateX(var(--x, 0px));
     width: 18px;
     height: 18px;
     margin: -9px 0 0 -9px;
     border-radius: 50%;
     background: #f4f2ec;
   }
-  html[data-motion~="day"] [data-m="day-item"] {
+  /* Not yet reached: only the large time numerals dim, and no lower than
+     3:1 (large text). The words stay at full contrast, and the punched hole
+     is what marks a time as passed. */
+  html[data-motion~="day"] [data-m="day-time"] {
     transition: opacity 350ms ease;
   }
-  html[data-motion~="day"] [data-m="day-item"]:not([data-passed]) {
-    opacity: 0.38;
+  html[data-motion~="day"].m-live [data-m="day-item"]:not([data-passed]) [data-m="day-time"],
+  html[data-motion~="day"].m-live [data-m="day-item-m"]:not([data-passed]) [data-m="day-time"] {
+    opacity: 0.65;
   }
-  html[data-motion~="day"] [data-m="day-hole"] {
+  html[data-motion~="day"].m-live [data-m="day-hole"] {
     display: block;
     width: 14px;
     height: 14px;
@@ -118,16 +134,15 @@
     scale: 0;
     transition: scale 260ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  html[data-motion~="day"] [data-passed] > [data-m="day-hole"] {
+  html[data-motion~="day"].m-live [data-passed] > [data-m="day-hole"] {
     scale: 1;
   }
   /* phones: each row lights up and its rule draws across as it passes */
-  html[data-motion~="day"] [data-m="day-item-m"] {
+  html[data-motion~="day"].m-live [data-m="day-item-m"] {
     position: relative;
     border-top-color: transparent;
-    transition: opacity 400ms ease;
   }
-  html[data-motion~="day"] [data-m="day-item-m"]::before {
+  html[data-motion~="day"].m-live [data-m="day-item-m"]::before {
     content: "";
     position: absolute;
     inset: -1px 0 auto 0;
@@ -136,9 +151,6 @@
     transform-origin: left center;
     transform: scaleX(0);
     transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  html[data-motion~="day"] [data-m="day-item-m"]:not([data-passed]) {
-    opacity: 0.4;
   }
   html[data-motion~="day"] [data-m="day-item-m"][data-passed]::before {
     transform: none;

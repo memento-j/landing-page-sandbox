@@ -11,9 +11,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+/* In the base layer, so a component's own focus-visible utilities (e.g. the
+   dark ring on the black buttons) win over this default. Unlayered, it beat
+   them and gave the buttons a paper-coloured ring on a light background. */
+@layer base {
+  /* No single word stranded on the last line of running text. */
+  p,
+  li,
+  dd,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
 /* Sections that receive focus after an in-page jump (tabindex="-1") are

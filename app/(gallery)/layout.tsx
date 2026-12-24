@@ -1,19 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Landing page demos",
-  description: "Concept landing pages for made-up businesses.",
+  title: "Demos · Julian",
+  description: "Concept landing pages for made-up businesses, designed and built end to end by Julian.",
 };
 
-export default function GalleryLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  themeColor: "#E8E8E3",
+};
+
+export default function GalleryLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-[#f4f4f1] text-[#1a1a1a]">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

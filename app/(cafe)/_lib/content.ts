@@ -2,8 +2,8 @@
 // Harlowe are invented. Anything marked `placeholder` must be swapped before
 // this reads as a real business.
 
-export const OWNER_NAME = "[my name]"; // placeholder
-export const PORTFOLIO_URL = "#"; // placeholder: link to [mysite].com
+export const OWNER_NAME = "Julian";
+export const PORTFOLIO_URL = "https://julian-portfolio-page.vercel.app/";
 
 export const cafe = {
   name: "Kestle",

@@ -133,6 +133,28 @@ Do:
 - Mix wide, medium and close shots, all in the same light and color
 - Vary crops and aspect ratios on the page
 
+## Demos index (`/`)
+The index is the owner's own page, not a demo, so the business rules above
+(5 facts, a business-specific motion idea) don't apply to it. Its job is to
+show the demos working.
+- One idea: each demo runs live in a frame. Visitors pick Desktop, Tablet or
+  Phone, or drag the frame's edge, and watch the real site reflow. "Open"
+  grows the frame to fill the window, then goes to the demo. Keep this as
+  the page's only animated moment.
+- Colors (in `app/(gallery)/_lib/theme.ts`): page #E8E8E3, text #141414,
+  secondary text #4A4A46, one cobalt #2340D9 button with white text. No red
+  or orange buttons here.
+- Type: Archivo with its width axis. Headings wide (125%) and extra bold,
+  body at normal width, 17-19px.
+- Square corners, thin dark rules, a dashed outline showing the frame's full
+  width, and a ruler marking 390 / 768 / 1024 / 1440.
+- On phones the frame shows the demo's phone layout and tapping it opens
+  the demo; no resize controls.
+- Before the live site loads (or without JS) the frame shows a screenshot
+  of the demo's first screen.
+- Only real, working demos are listed. Add them in
+  `app/(gallery)/_lib/demos.tsx` with a hero screenshot.
+
 ## Review before showing me
 1. Screenshot at 390px, 768px and 1440px and look at each one
 2. Check every "Avoid" item above and fix what you find

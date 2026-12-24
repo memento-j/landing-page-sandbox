@@ -1,0 +1,119 @@
+# Design rules: avoid the generic AI look
+
+The page should look like a designer made specific choices for this one
+business. Test: if I swapped in another company's name and the design still
+fit, it's too generic. The lists below cover common defaults. Don't replace
+one default with the next most common one.
+
+## Before coding
+1. Write 5 concrete facts about this business (place, regulars, building,
+   what it's known for). Mark invented ones as placeholders.
+2. Take the visual direction from those facts and my reference sites, not
+   from "modern", "clean" or "cozy".
+3. Choose ONE memorable element, such as oversized type, an unusual menu
+   layout or a distinctive photo crop. Keep everything else quiet.
+4. Show me the palette (hex), fonts, type scale and a rough layout for each
+   section. Wait for my approval.
+
+## Color
+Avoid:
+- Purple, indigo or blue-to-pink gradients; gradient text
+- Near-black backgrounds with one neon accent
+- The default "artisan" palette: cream background, brown text, terracotta
+  accent. It's the obvious choice for a café, so find something else.
+- Untouched Tailwind palette colors
+- Glows, blurred color blobs, glass effects
+Do:
+- Take colors from something real: tiles, a cup, packaging, a street sign
+- One dominant color, one or two supporting, one accent for actions only
+- Body text contrast of at least 4.5:1
+
+## Typography
+Avoid:
+- Inter, Roboto, Poppins, Geist or Space Grotesk as the automatic choice
+- The high-contrast serif headline plus plain sans body pairing (Playfair,
+  Fraunces, Instrument Serif)
+- One italic or colored word in a headline for emphasis
+- Small uppercase, letter-spaced labels above every section heading
+- Monospace for decoration
+Do:
+- Pick a typeface with a reason tied to this business, and tell me the reason
+- Make size differences decisive: display type at least 4x body size on
+  desktop, scaled sensibly on mobile
+- Body 16-18px, lines of 45-75 characters
+- Set line height and letter spacing by hand for large headings
+
+## Layout
+Avoid:
+- Centered hero with badge, headline, subhead and two buttons
+- Rows of three identical cards with icon, title and two lines of text
+- Bento grids, stat rows, logo strips, numbered "how it works" steps
+- Every section having the same width, padding and heading-then-grid shape
+- Alternating image-left, image-right rows
+- Ending on a big colored "Ready to get started?" banner
+Do:
+- Give each section a layout that fits its content. A menu should read like
+  a menu, and hours should be a simple table.
+- Vary density: some sections tight and full, others nearly empty
+- Use a clear grid, and break it once or twice on purpose
+- Prefer left alignment; center only with a reason
+- Design the mobile layout separately, not just as stacked desktop columns
+
+## Components and detail
+Avoid:
+- The same large rounded corners on everything
+- A thin border plus soft shadow on every box
+- Cards with a colored stripe down one side
+- Pill-shaped badges and tags; emoji or icons as decoration
+- Untouched shadcn/ui components
+Do:
+- Group with spacing, alignment and type before reaching for a box
+- Pick one corner style and one line style, and stick to them
+- Design hover, focus, active and error states
+- Use icons only when they help someone do something (map, phone)
+
+## Motion
+Avoid:
+- Every section fading up on scroll
+- Cards that lift or scale on hover; parallax; animated counters
+- Custom cursors, typewriter text, endless marquees
+Do:
+- At most one considered animated moment besides the hero video
+- Keep interface transitions at 150-250ms
+- Respect prefers-reduced-motion
+
+## Copy
+Avoid:
+- "Elevate", "unlock", "seamless", "crafted with care", "nestled in",
+  "more than just coffee", "where X meets Y"
+- "Not just X, it's Y" and rows of short dramatic fragments
+- Groups of three adjectives; vague claims like "quality ingredients"
+- Buttons that say "Learn more" or "Get started"
+Do:
+- Use specifics: drink names, prices, street, opening time, who bakes
+- Write how the owner would talk to a regular
+- Name buttons by what happens: "Get directions", "See the menu"
+- Cut any sentence that could appear on a competitor's site
+
+## Images and video (Higgsfield)
+Avoid:
+- Perfectly centered products, flawless surfaces, glossy skin
+- Orange-and-teal grading, golden haze, heavy background blur everywhere
+- Floating beans, dramatic splashes, swirling steam
+- Smiling at the camera; latte art in every shot
+- Warped hands, cups or furniture, or garbled text. Reject these.
+Do:
+- Put camera details in prompts: lens, angle, light source, time of day
+- Ask for ordinary imperfection: crumbs, a used cloth, scuffed wood,
+  uneven light, off-center framing
+- Mix wide, medium and close shots, all in the same light and color
+- Vary crops and aspect ratios on the page
+
+## Review before showing me
+1. Screenshot at 390px, 768px and 1440px and look at each one
+2. Check every "Avoid" item above and fix what you find
+3. Name the three most generic things left on the page and redesign them
+4. Remove one decorative element that isn't doing a job
+5. Tell me what you changed and why
+
+If I ask for something on an "Avoid" list, my request wins.

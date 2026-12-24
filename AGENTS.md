@@ -1,3 +1,47 @@
+# Project: landing page demos
+
+I'm a fullstack developer (React/Next) building landing pages for made-up
+businesses, to practice and to show potential freelance clients. My main
+portfolio is a separate site, so don't rebuild it here.
+
+## Hosting
+- Deployed on Vercel's free tier at a `*.vercel.app` URL (likely a subdomain
+  of that, not a custom domain for now).
+- Don't hard-code the domain anywhere; keep URLs relative so it can move to a
+  custom domain later without code changes.
+
+## Stack
+- Next.js (App Router), TypeScript, Tailwind
+- Static export (`output: 'export'`): no middleware, API routes, server
+  actions or default image optimization
+- Forms: front end only for now; will connect to Formspree or similar later
+
+## Structure
+- One route group per business, each with its own root layout, fonts, colors
+  and nav. No top-level app/layout.tsx.
+- app/(gallery)/page.tsx → `/`
+- app/(roofing)/roofing/page.tsx → `/roofing`
+- More businesses will be added the same way
+- Each demo should feel like a real standalone site, with no tabs or nav
+  linking the demos to each other
+- Each footer has a small "Concept project by [my name]" link to my portfolio
+- For now, `/` is just a heading and a link to the roofing demo
+
+## Design
+- Read DESIGN.md in full before doing any design or page work, and follow it,
+  including its "Before coding" approval step and "Review before showing me"
+  checklist.
+- Use the taste skill (`taste-skill:design-taste-frontend`) for page design,
+  build and review work. Where it conflicts with DESIGN.md (e.g. marquees,
+  parallax, scroll reveals, more than one animated moment), DESIGN.md wins.
+- An explicit request from me beats both.
+
+## Git
+- Never run git or GitHub commands (commit, push, branch, PR, etc.). The owner
+  does all of them.
+
+<!-- Everything below is written and maintained by `next dev`; don't edit between the markers. -->
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

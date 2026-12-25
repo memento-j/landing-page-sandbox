@@ -1,5 +1,5 @@
-import { Checklist } from "../_lib/designs/Checklist";
+import { Daylight } from "../_lib/designs/Daylight";
 
 export default function Page() {
-  return <Checklist />;
+  return <Daylight />;
 }

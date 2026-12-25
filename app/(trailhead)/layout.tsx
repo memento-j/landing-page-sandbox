@@ -15,11 +15,13 @@ export const viewport: Viewport = {
 };
 
 // Brand system (wordmark, mark, colour, type) lives in _lib/brand.tsx. The hero
-// is _lib/Hero.tsx; the page below it is _lib/designs/Checklist.tsx.
+// is _lib/Hero.tsx; the page below it is _lib/designs/Daylight.tsx.
 export default function TrailheadLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="bg-[#F2EEE6]">{children}</body>
+      <body className="bg-[#F2EEE6]">
+        {children}
+      </body>
     </html>
   );
 }

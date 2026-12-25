@@ -152,7 +152,8 @@ export function BrandFooter({ className = "bg-[#14213D] text-[#F2EEE6]" }: { cla
  * a narrower drawing so the times stay readable. The dashed trail draws itself
  * in when the chart scrolls into view.
  */
-export function ProfileChart({ plan, className = "", noteClass = "" }: { plan: ReturnType<typeof usePace>; className?: string; noteClass?: string }) {
+/** quiet: a light version for paper backgrounds (inherits the text colour; the summit time in deep alpenglow). */
+export function ProfileChart({ plan, className = "", noteClass = "", quiet = false }: { plan: ReturnType<typeof usePace>; className?: string; noteClass?: string; quiet?: boolean }) {
   const [ref, seen] = useSeen<HTMLDivElement>();
   const id = useId();
   const draw = (w: number, cls: string) => {
@@ -160,12 +161,12 @@ export function ProfileChart({ plan, className = "", noteClass = "" }: { plan: R
     return (
       <svg viewBox={`0 0 ${w} 520`} className={`block w-full ${cls}`} aria-hidden="true">
         <defs><mask id={`${id}-${w}`} maskUnits="userSpaceOnUse" x="0" y="0" width={w} height="520"><path d={line} fill="none" stroke="white" strokeWidth="14" pathLength={1} strokeDasharray="1" strokeDashoffset={seen === "wait" ? 1 : 0} style={{ transition: `stroke-dashoffset 1800ms ${ease}` }} /></mask></defs>
-        <path d={area} fill={C.ink} />
-        <path d={line} fill="none" stroke={C.paper} strokeWidth="4" strokeDasharray="12 10" mask={`url(#${id}-${w})`} />
+        <path d={area} fill={quiet ? "currentColor" : C.ink} fillOpacity={quiet ? 0.07 : 1} />
+        <path d={line} fill="none" stroke={quiet ? "currentColor" : C.paper} strokeWidth={quiet ? 3 : 4} strokeDasharray="12 10" mask={`url(#${id}-${w})`} />
         {PROFILE.map(([k, m], i) => (i % 2 === 1 || i === 5) && i !== 9 && (
           <g key={i} className={font.className}>
-            <circle cx={X(k)} cy={Y(m)} r={i === 5 ? 12 : 7} fill={C.paper} stroke={C.ink} strokeWidth="3" />
-            <text x={X(k)} y={Y(m) - 28} textAnchor="middle" fontSize={i === 5 ? 66 : 36} fontWeight="900" fill={i === 5 ? C.paper : C.ink} style={cond(70)}>{fmt(plan.times[i])}</text>
+            <circle cx={X(k)} cy={Y(m)} r={i === 5 ? 12 : 7} fill={C.paper} stroke={quiet ? "currentColor" : C.ink} strokeWidth="3" />
+            <text x={X(k)} y={Y(m) - 28} textAnchor="middle" fontSize={quiet ? (i === 5 ? 52 : 32) : i === 5 ? 66 : 36} fontWeight={quiet ? 800 : 900} fill={quiet ? (i === 5 ? "#C2410C" : "currentColor") : i === 5 ? C.paper : C.ink} style={cond(quiet ? 80 : 70)}>{fmt(plan.times[i])}</text>
           </g>
         ))}
       </svg>
@@ -178,7 +179,7 @@ export function ProfileChart({ plan, className = "", noteClass = "" }: { plan: R
         {draw(1600, "max-md:hidden min-[100rem]:hidden")}
         {draw(2400, "hidden min-[100rem]:block")}
       </div>
-      <p aria-live="polite" className={`mt-5 text-[18px] font-bold ${noteClass}`}>{plan.note}</p>
+      <p aria-live="polite" className={`mt-5 text-[18px] ${quiet ? "font-semibold" : "font-bold"} ${noteClass}`}>{plan.note}</p>
     </div>
   );
 }

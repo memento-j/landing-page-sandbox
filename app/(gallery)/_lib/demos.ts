@@ -12,6 +12,25 @@ export type Demo = {
 // One entry per demo, newest first. Only real, working demos go here.
 export const demos: Demo[] = [
   {
+    slug: "trailhead",
+    name: "Trailhead",
+    kind: "Software for mountain guides",
+    href: "/trailhead",
+    about: "A made-up app that handles bookings, waivers, kit lists and the day plan for guides, so all they pack on the morning is the rope. The page sells it to guides who'd rather be outside.",
+    built: [
+      "An elevation profile that re-times the whole day for a relaxed, steady or fit group",
+      "A waiver tracker that chases missing guests, and a kit list that prices hire gear",
+      "A ridge-line film that first shows only through the letters of the name, then fills the screen as you scroll",
+    ],
+    stack: "Next.js · TypeScript · Tailwind · Higgsfield (film and stills)",
+    image: {
+      base: "/media/gallery/trailhead-hero",
+      widths: [800, 1600],
+      size: [1600, 1000],
+      alt: "The Trailhead home page: the word TRAILHEAD in giant condensed letters on cream paper, with a film of snowy peaks at sunrise showing through the letters.",
+    },
+  },
+  {
     slug: "kestle",
     name: "Kestle",
     kind: "Neighborhood café",

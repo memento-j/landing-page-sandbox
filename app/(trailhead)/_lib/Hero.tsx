@@ -18,6 +18,9 @@ export function KnockoutHero() {
   const text = useRef<SVGTextElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const group = useRef<SVGGElement>(null);
+  const mask = useRef<SVGMaskElement>(null);
+  const cover = useRef<SVGRectElement>(null);
+  const paper = useRef<SVGRectElement>(null);
   const film = useRef<HTMLDivElement>(null);
   const wash = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLParagraphElement>(null);
@@ -30,7 +33,19 @@ export function KnockoutHero() {
     // zoom into the middle of the I: its horizontal centre, half a cap height above the baseline (y 610)
     const origin = () => { const r = t.getExtentOfChar(3); return [r.x + (r.width + 6) / 2, 610 - 400 * 0.36]; };
     // fit the viewBox to the word so it always fills the width with a margin
-    const fit = () => { const b = t.getBBox(), pad = b.width * 0.04; svg.current?.setAttribute("viewBox", `${b.x - pad} ${b.y - pad} ${b.width + pad * 2} ${b.height + pad * 2}`); };
+    const fit = () => {
+      const s = svg.current; if (!s) return;
+      const b = t.getBBox(), pad = b.width * 0.04;
+      const vx = b.x - pad, vy = b.y - pad, vw = b.width + pad * 2, vh = b.height + pad * 2;
+      s.setAttribute("viewBox", `${vx} ${vy} ${vw} ${vh}`);
+      // Size the mask to exactly what's on screen (the viewBox plus the letterbox
+      // that "meet" adds). Safari rasterises masks into a size-capped bitmap, so
+      // an oversized mask region comes out low-res and the word looks blurry.
+      const W = s.clientWidth || innerWidth, H = s.clientHeight || innerHeight;
+      const k = Math.min(W / vw, H / vh), aw = W / k, ah = H / k;
+      const area = { x: vx - (aw - vw) / 2 - 2, y: vy - (ah - vh) / 2 - 2, width: aw + 4, height: ah + 4 };
+      for (const el of [mask.current, cover.current, paper.current]) if (el) for (const [key, v] of Object.entries(area)) el.setAttribute(key, String(v));
+    };
     fit();
     let [ox, oy] = origin();
     const ranges: [number, number][] = [[0.55, 0.8], [0.62, 0.86], [0.68, 0.92]];
@@ -57,8 +72,9 @@ export function KnockoutHero() {
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
     document.fonts?.ready.then(() => { fit(); [ox, oy] = origin(); paint(); });
     paint();
-    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
-    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    const onResize = () => { fit(); [ox, oy] = origin(); onScroll(); };
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onResize);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onResize); cancelAnimationFrame(raf); };
   }, [reduce]);
   const set = (i: number) => (n: HTMLElement | null) => { copy.current[i] = n; };
   return (
@@ -68,14 +84,14 @@ export function KnockoutHero() {
         <FilmToggle className="absolute bottom-6 left-5 z-20 md:left-10" />
         <svg ref={svg} aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <mask id="p-knock" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">
-              <rect x="-100000" y="-100000" width="200000" height="200000" fill="white" />
+            <mask ref={mask} id="p-knock" maskUnits="userSpaceOnUse" x="-400" y="-1600" width="2400" height="4100">
+              <rect ref={cover} x="-400" y="-1600" width="2400" height="4100" fill="white" />
               <g ref={group}>
                 <text ref={text} x="800" y="610" textAnchor="middle" fontSize="400" fontWeight="900" fill="black" className={font.className} style={cond(62)} letterSpacing="-6">TRAILHEAD</text>
               </g>
             </mask>
           </defs>
-          <rect x="-100000" y="-100000" width="200000" height="200000" fill={C.paper} mask="url(#p-knock)" />
+          <rect ref={paper} x="-400" y="-1600" width="2400" height="4100" fill={C.paper} mask="url(#p-knock)" />
         </svg>
         <div ref={wash} aria-hidden="true" className="absolute inset-x-0 top-0 h-[80%] bg-gradient-to-b from-[#DCE6EE]/92 via-[#E9E6E2]/70 to-transparent" style={{ opacity: 0 }} />
         <header className={`${wrapX} relative z-10 flex items-center justify-between pt-6 text-[#14213D]`}>
